@@ -2,6 +2,7 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import Icon from '../components/Icon.astro';
 import { entreprise as e, telephone } from '../data/entreprise';
+import { afficherMentions, editeur } from '../data/mentions';
 import '../styles/contact.css';
 const travaux = [
   'Couverture neuve', 'Charpente traditionnelle ou rénovation', 'Urgence fuite, bâchage ou recherche d’infiltration',
@@ -28,6 +29,7 @@ const delais = ['Pas de délai précis','Urgent (fuite active, sous 48 h)','Sous
     <section id="devis" class="quote">
       <h2>Demander un devis gratuit</h2>
       <p>Préparez votre message ici, puis envoyez-le depuis votre messagerie. Les champs marqués d’un * sont obligatoires.</p>
+      {afficherMentions && <p class="form-info"><a href="/tarifs/">Informations sur les tarifs et la médiation</a></p>}
       <noscript>Activez JavaScript pour préparer la demande ou écrivez-nous directement à {e.email}.</noscript>
       <form data-email={e.email} hidden autocomplete="on">
         <label class="wide">Quels travaux envisagez-vous ? *
@@ -55,15 +57,22 @@ const delais = ['Pas de délai précis','Urgent (fuite active, sous 48 h)','Sous
         <label>Nom et prénom *
           <input name="Nom" autocomplete="name" maxlength="90" required/>
         </label>
-        <label>Téléphone *
-          <input type="tel" name="Téléphone" autocomplete="tel" pattern="(?=(?:\D*\d){8,})[+0-9 .\(\)\-]{8,25}" title="Indiquez un numéro de téléphone avec son indicatif si nécessaire." required/>
+        <label>Téléphone (facultatif)
+          <input type="tel" name="Téléphone" autocomplete="tel" pattern="(?=(?:\D*\d){8,})[+0-9 .\(\)\-]{8,25}" title="Indiquez un numéro de téléphone avec son indicatif si nécessaire."/>
+          <small>À indiquer si vous souhaitez être rappelé au sujet de votre demande.</small>
         </label>
+        <small class="wide">Toute prospection commerciale par téléphone exige votre consentement préalable, sauf dans le cadre prévu par la loi pour un contrat en cours. Ce formulaire ne recueille pas ce consentement.</small>
         <label class="wide">Adresse e-mail *
           <input type="email" name="E-mail" autocomplete="email" maxlength="150" required/>
         </label>
         <label class="wide">Informations complémentaires
           <textarea name="Précisions" rows="4" placeholder="Décrivez les travaux ou les problèmes constatés…" maxlength="1200"></textarea>
         </label>
+        {afficherMentions && <p class="wide form-info">
+          Votre demande reste dans votre navigateur jusqu’à son transfert vers votre messagerie.
+          Après envoi, {editeur.nom} utilise ces informations pour étudier votre projet et vous répondre.
+          <a href="/confidentialite/#devis" target="_blank" rel="noopener">Utilisation de vos données et exercice de vos droits (nouvel onglet)</a>
+        </p>}
         <button type="submit" class="button wide">Préparer ma demande <Icon name="arrow"/></button>
       </form>
       <div id="recap" hidden>

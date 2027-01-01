@@ -5,6 +5,7 @@ import '@fontsource-variable/newsreader/standard-italic.css';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import { entreprise as e, navigation, telephone } from '../data/entreprise';
+import { afficherMentions, infos } from '../data/mentions';
 interface Props {title: string; description: string; contact?: boolean}
 const { title, description, contact = false } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
@@ -62,6 +63,9 @@ const current = (link:string) => url.pathname.replace(/\/$/,'') === link.replace
           </div>
           <div><h2>Zone d’intervention</h2><p>{e.adresse}<br/>{e.secteur}<br/>{e.departement} (37)</p></div>
         </div>
+        {afficherMentions && <div class="foot-info">
+          {infos.map(({slug,label}) => <a href={'/'+slug+'/'} aria-current={current('/'+slug+'/')}>{label}</a>)}
+        </div>}
         <div class="copyright"><span>© {new Date().getFullYear()} {e.nom}</span>{e.ouverture && <span>{e.ouverture}</span>}</div>
       </div>
     </footer>

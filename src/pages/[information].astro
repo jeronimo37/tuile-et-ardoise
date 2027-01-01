@@ -1,0 +1,118 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { entreprise as e, telephone } from '../data/entreprise';
+import { afficherMentions, brouillon, infos, editeur as auteur, bareme } from '../data/mentions';
+import '../styles/informations.css';
+
+export function getStaticPaths() {
+  return afficherMentions ? infos.map(info => ({ params:{ information:info.slug }, props:info })) : [];
+}
+const { slug, label, description } = Astro.props;
+const email = 'mailto:'+e.email;
+const mediateur = auteur.mediateur;
+const prixAffiches = bareme.filter(([, prix]) => prix.trim());
+---
+<MainLayout title={label+' | '+e.nom} description={description} contact>
+  <div class="texture info-header"><div class="wrap">
+    <p class="label">Tuile & Ardoise</p><h1>{label}</h1>
+  </div></div>
+  <div class="wrap section info-layout">
+    <aside aria-label="Informations pratiques">
+      {infos.map(item => <a href={'/'+item.slug+'/'} aria-current={item.slug===slug?'page':undefined}>{item.label}</a>)}
+      <a href="/contact/">Nous contacter</a>
+    </aside>
+    <article class="info-text">
+      {brouillon && <p class="draft"><strong>Brouillon local</strong> · Les indications en surbrillance sont à vérifier avant publication.</p>}
+      {slug === 'mentions-legales' && <>
+        <section>
+          <h2>Éditeur du site</h2>
+          <p>{auteur.nom} édite le site <a href="https://www.tuile-et-ardoise.fr/">www.tuile-et-ardoise.fr</a> en son nom et en assure la direction de la publication.</p>
+          <p>Le site présente le projet de création de la société à responsabilité limitée (SARL) {auteur.denominationPrevue}, spécialisée en couverture et charpente traditionnelle. La société n’est pas encore immatriculée.</p>
+          <dl>
+            <dt>Éditeur et directeur de la publication</dt><dd>{auteur.nom}</dd>
+            <dt>Adresse de l’éditeur</dt><dd>{auteur.adresseComplete}</dd>
+            <dt>Localisation du projet</dt><dd>{e.adresse}</dd>
+            <dt>Téléphone</dt><dd><a href={telephone(e.fixe)}>{e.fixe}</a> ou <a href={telephone(e.mobile)}>{e.mobile}</a></dd>
+            <dt>E-mail</dt><dd><a href={email}>{e.email}</a></dd>
+          </dl>
+        </section>
+        <section>
+          <h2>Activité professionnelle</h2>
+          <p>La couverture et la charpente relèvent des métiers du bâtiment soumis à une exigence de qualification professionnelle, conformément à l’<a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047362238/">article L. 121-1 du Code de l’artisanat</a>.</p>
+          {brouillon && <p><mark>Avant l’exercice de ces activités, vérifier les titres ou justificatifs de qualification, le pays d’obtention, les règles professionnelles applicables et, le cas échéant, l’organisme d’inscription ou l’autorité ayant délivré l’autorisation.</mark></p>}
+        </section>
+        <section>
+          <h2>Hébergement et stockage</h2>
+          <p><strong>{auteur.hebergeur}</strong> assure l’hébergement et la diffusion du site. Son adresse est le {auteur.adresseHebergeur}. Téléphone <a href={'tel:'+auteur.telHebergeur.replaceAll(' ','')}>{auteur.telHebergeur}</a>.</p>
+          {brouillon && <p><mark>Vérifier l’entité d’hébergement sur le contrat Cloudflare.</mark></p>}
+          <p>Le code source et les fichiers du site sont conservés par <strong>GitHub, Inc.</strong>, dont l’adresse est 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Le formulaire ne transmet aucune demande de devis à GitHub.</p>
+        </section>
+        <section>
+          <h2>Contenus et illustrations</h2>
+          <p>Les droits sur les textes, le logo et les images appartiennent à leurs titulaires respectifs. Pour réutiliser un élément protégé au-delà des usages autorisés par la loi ou sa licence, contactez l’éditeur.</p>
+          <p>Les scènes de toiture, de charpente et de pose d’ardoise ont été générées par intelligence artificielle pour illustrer les métiers. Elles ne représentent pas des chantiers réalisés par {e.nom}.</p>
+          <p>Les polices <a href="/licences/dm-sans.txt">DM Sans</a> et <a href="/licences/newsreader.txt">Newsreader</a> sont hébergées sur le site et diffusées sous licence SIL Open Font License.</p>
+        </section>
+        <section>
+          <h2>Demandes et réclamations</h2>
+          <p>Une demande d’information ou de devis ne vaut ni commande ni réservation d’une intervention. Consultez les <a href="/tarifs/">tarifs et modalités de médiation</a> ou notre <a href="/confidentialite/">politique de confidentialité</a>.</p>
+        </section>
+      </>}
+      {slug === 'confidentialite' && <>
+        <section>
+          <h2>Qui utilise vos informations ?</h2>
+          <p>{auteur.nom}, <a href="/mentions-legales/">éditeur du site</a>, est responsable des traitements décrits ici pendant la création de {auteur.denominationPrevue}. Vous pouvez lui écrire à <a href={email}>{e.email}</a>.</p>
+        </section>
+        <section id="devis">
+          <h2>Contact et demande de devis</h2>
+          <p>Le formulaire prépare un texte dans votre navigateur. Vous pouvez le relire, le modifier ou le copier. Le site ne l’enregistre pas dans une base de données. Votre messagerie prend en charge le texte à l’ouverture du brouillon. Nous le recevons lorsque vous envoyez l’e-mail.</p>
+          <p>Le message peut contenir votre nom, votre e-mail, votre numéro de téléphone si vous souhaitez être rappelé, l’adresse du chantier, les travaux envisagés, le matériau, le délai, la surface, vos précisions et les pièces jointes que vous ajoutez.</p>
+          <p>Les champs marqués d’un astérisque servent à vous identifier, à vous répondre et à situer votre projet. Sans eux, le formulaire ne peut pas préparer le récapitulatif. Vous pouvez aussi nous écrire directement. Évitez les documents d’identité, les informations sensibles et les photos montrant des tiers.</p>
+          <p>Pour étudier votre demande de devis, nous prenons à votre initiative des mesures préalables à un éventuel contrat. Pour les questions générales, notre intérêt légitime est de répondre aux personnes qui nous contactent. Ces finalités concernent aussi les échanges directs par téléphone ou e-mail.</p>
+          <p>Un numéro fourni pour être rappelé au sujet du projet ne vaut pas accord pour du démarchage commercial. Aucune décision concernant votre demande n’est prise automatiquement.</p>
+        </section>
+        <section>
+          <h2>Destinataires et conservation</h2>
+          <p>L’éditeur et les personnes habilitées à traiter votre demande ont accès aux échanges. Les prestataires de messagerie en assurent l’acheminement et le stockage.</p>
+          <p>{auteur.conservation}</p>
+          <p>Si un contrat est conclu, les données nécessaires au suivi du chantier, à la facturation et aux garanties relèvent du dossier client. Les durées correspondantes vous seront précisées lors de la contractualisation.</p>
+        </section>
+        <section id="cookies">
+          <h2>Connexion et cookies</h2>
+          <p>Pour afficher et protéger les pages, Cloudflare traite des données techniques telles que votre adresse IP, l’heure, l’adresse de la page demandée et les caractéristiques du navigateur. Ce traitement repose sur notre intérêt légitime à assurer le fonctionnement et la sécurité du site.</p>
+          <p>La durée de conservation des journaux techniques dépend de leur utilité pour détecter les attaques, analyser les incidents et respecter les obligations légales. Cloudflare décrit ses critères de conservation dans la <a href="https://www.cloudflare.com/privacypolicy/">section 11 de sa politique de confidentialité</a>.</p>
+          <p>Le site n’intègre ni outil de publicité ni outil de mesure d’audience. L’hébergeur peut utiliser des traceurs strictement nécessaires à la sécurité. Les images et les polices sont servies par le site.</p>
+        </section>
+        <section>
+          <h2>Traitements hors de l’Espace économique européen</h2>
+          <p>La diffusion des pages par Cloudflare peut impliquer des traitements dans d’autres pays, notamment aux États-Unis. Son <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">accord de traitement des données</a> décrit les garanties prévues selon la destination, notamment les décisions d’adéquation et les clauses contractuelles types. Vous pouvez demander une copie des garanties applicables à l’éditeur.</p>
+          <p>Les e-mails transitent par les services de messagerie de l’expéditeur et du destinataire. Pour toute question sur le traitement de votre message ou les garanties applicables, écrivez à <a href={email}>{e.email}</a>.</p>
+        </section>
+        <section id="droits">
+          <h2>Vos droits</h2>
+          <p>Vous pouvez demander l’accès à vos données, leur rectification et, dans les cas prévus par la loi, leur effacement ou la limitation du traitement. Vous pouvez vous opposer aux traitements fondés sur l’intérêt légitime pour des raisons tenant à votre situation. La portabilité s’applique aux données que vous avez fournies lorsque les conditions légales sont remplies.</p>
+          <p>Écrivez à <a href={email}>{e.email}</a> ou à l’<a href="/mentions-legales/">adresse de l’éditeur</a>. En cas de doute raisonnable sur votre identité, nous pourrons vous demander des précisions. Vous pouvez aussi <a href="https://www.cnil.fr/fr/plaintes">déposer une réclamation auprès de la CNIL</a>.</p>
+        </section>
+      </>}
+      {slug === 'tarifs' && <>
+        <section>
+          <h2>Devis et interventions à domicile</h2>
+          {e.ouverture && <p>{e.ouverture} Vous pouvez dès maintenant <a href="/contact/#devis">décrire votre projet</a>. Aucune intervention ne peut être réservée en ligne, y compris en cas d’urgence.</p>}
+          {prixAffiches.length > 1
+            ? <p>Ce barème concerne le dépannage, la réparation et l’entretien chez les particuliers. Les prix sont exprimés en euros toutes taxes comprises.</p>
+            : <p>Le barème des interventions de dépannage, de réparation et d’entretien de toiture n’est pas encore publié.</p>}
+          <dl>{prixAffiches.map(([poste,prix])=><><dt>{poste}</dt><dd>{prix}</dd></>)}</dl>
+          <p>Le coût du chantier dépend notamment de la surface, des matériaux et des conditions d’accès. Un devis précise le détail des travaux et le prix avant votre engagement.</p>
+        </section>
+        <section id="mediation">
+          <h2>Réclamation et médiation</h2>
+          <p>Pour signaler une difficulté, écrivez à <a href={email}>{e.email}</a> en précisant l’objet de votre demande et, si vous en disposez, la référence du devis ou de la facture.</p>
+          <p>En cas de litige lié à un contrat, si votre réclamation écrite préalable ne permet pas de trouver une solution, vous pouvez, en tant que consommateur, saisir gratuitement le médiateur compétent dans l’année qui suit cette réclamation, sous réserve des conditions de recevabilité.</p>
+          {mediateur.nom && mediateur.adresse && mediateur.site ?
+            <p><strong>{mediateur.nom}</strong><br/>{mediateur.adresse}<br/><a href={mediateur.site}>{mediateur.site}</a></p> :
+            <p>La société est en cours de création. Les coordonnées du médiateur de la consommation seront indiquées ici après adhésion.</p>}
+        </section>
+      </>}
+    </article>
+  </div>
+</MainLayout>

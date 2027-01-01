@@ -126,6 +126,8 @@ footer {font-size:.94rem;color:#d4d8db}
 .foot-grid .logo {width:166px;margin-bottom:16px}
 .foot-grid h2 {font:650 1rem/1.5 'DM Sans Variable',sans-serif;letter-spacing:0;color:white;margin-bottom:16px}
 .copyright {padding-block:24px;border-top:1px solid #ffffff25;font-size:.835rem;color:#bdc5cc}
+.foot-info {display:flex;flex-wrap:wrap;gap:12px 32px;padding:20px 0;border-top:1px solid #ffffff25}
+.foot-info a:hover,.foot-info a[aria-current] {color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 
 @media(max-width:1100px){
   .wrap {width:89%}

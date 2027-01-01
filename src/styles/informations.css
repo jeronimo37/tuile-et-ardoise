@@ -1,0 +1,38 @@
+.info-header h1 {font-size:clamp(2.4rem,5.6vw,6.1rem);overflow-wrap:anywhere}
+.info-layout {display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,3fr);gap:8%;align-items:start}
+.info-layout aside {display:grid;position:sticky;top:40px}
+.info-layout aside a {padding:16px 0;border-bottom:1px solid var(--border);font-weight:550}
+.info-layout aside a:first-child {border-top:1px solid var(--border)}
+.info-layout aside a:is(:hover,[aria-current]) {color:var(--brass)}
+.info-layout aside [aria-current] {font-weight:750}
+.info-text {max-width:780px;font-size:1.04rem;line-height:1.74;overflow-wrap:anywhere}
+.info-text h2 {font-size:clamp(1.95rem,3vw,2.85rem);margin-bottom:20px;letter-spacing:-.02em}
+.info-text p+p {margin-top:14px}
+.info-text section {scroll-margin-top:28px}
+.info-text section+section {margin-top:42px;padding-top:42px;border-top:1px solid var(--border)}
+.info-text a {color:var(--brass);text-decoration:underline;text-underline-offset:4px}
+.info-text a:hover {color:var(--ink)}
+.info-text dl {display:grid;grid-template-columns:42% 1fr;line-height:1.5;margin:28px 0;font-size:.97rem}
+.info-text dt,.info-text dd {border-bottom:1px solid var(--border);padding:13px 10px 13px 0;margin:0}
+.info-text dt {font-weight:680}
+.info-text mark,.draft {background:#f9e9c9;color:#664310}
+.draft {font-size:.92rem;padding:14px 18px;border-left:3px solid var(--gold);margin-bottom:35px}
+@media(max-width:850px) {
+  .info-layout {grid-template-columns:minmax(0,1fr);gap:32px}
+  .info-layout aside {display:flex;flex-wrap:wrap;position:static;gap:8px 18px}
+  .info-layout aside a,.info-layout aside a:first-child {border:0;padding:0 0 5px;font-size:.9rem}
+  .info-layout aside a[aria-current] {box-shadow:inset 0 -2px var(--gold)}
+  .info-text {font-size:1rem}
+}
+@media(max-width:580px) {
+  .info-text dl {display:block}
+  .info-text dt {padding-bottom:3px;border:0}
+  .info-text dd {padding-top:0}
+}
+@media print {
+  .info-layout {display:block;width:100%;padding-block:20px}
+  .info-layout aside,header,footer,.skip {display:none}
+  .info-header {padding-block:10px;background:white;color:black}
+  .info-header .label {color:black}
+  .info-text h2,.info-text dt {break-after:avoid}
+}
