@@ -3,6 +3,7 @@ import MainLayout from '../layouts/MainLayout.astro';
 import Icon from '../components/Icon.astro';
 import { entreprise as e, telephone } from '../data/entreprise';
 import { afficherMentions, editeur } from '../data/mentions';
+import { pages } from '../data/referencement';
 import '../styles/contact.css';
 const travaux = [
   'Couverture neuve', 'Charpente traditionnelle ou rénovation', 'Urgence fuite, bâchage ou recherche d’infiltration',
@@ -12,17 +13,17 @@ const travaux = [
 const materiaux = ['Tuiles en terre cuite ou béton','Ardoise naturelle ou fibro','Zinc ou bac acier','Toit plat ou terrasse','Sans objet ou inconnu'];
 const delais = ['Pas de délai précis','Urgent (fuite active, sous 48 h)','Sous 1 mois','Sous 2 à 3 mois'];
 ---
-<MainLayout title="Contact et devis gratuit | Tuile & Ardoise" description="Contactez Tuile & Ardoise à Crissay-sur-Manse pour vos travaux de couverture et de charpente autour de L’Île-Bouchard." contact>
+<MainLayout {...pages.contact} contact>
   <div class="wrap section contact-layout">
     <section class="address">
       <p class="label">Parlons de votre projet</p>
       <h1>Contact & devis</h1>
-      <p>Pour une question ou une demande de devis, contactez-nous par téléphone ou par e-mail.</p>
+      <p>Votre chantier se situe dans un rayon de {e.secteur} ? Indiquez-nous la commune et les travaux envisagés par téléphone ou par e-mail.</p>
       <ul>
         <li><Icon name="phone"/><div><span>Mobile</span><a href={telephone(e.mobile)}>{e.mobile}</a></div></li>
         <li><Icon name="phone"/><div><span>Fixe</span><a href={telephone(e.fixe)}>{e.fixe}</a></div></li>
         <li><Icon name="mail"/><div><span>E-mail</span><a href={'mailto:'+e.email}>{e.email}</a></div></li>
-        <li><Icon name="pin"/><div><span>{e.secteur}</span>{e.adresse}</div></li>
+        <li><Icon name="pin"/><div><span>{e.adresse}</span><a href="/#zone">Voir la zone d’intervention</a></div></li>
       </ul>
       {e.ouverture && <p class="opening">{e.ouverture}</p>}
     </section>

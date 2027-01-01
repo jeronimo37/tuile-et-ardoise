@@ -4,6 +4,7 @@ import '@fontsource-variable/newsreader/standard.css';
 import '@fontsource-variable/newsreader/standard-italic.css';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
+import DonneesSite from '../components/DonneesSite.astro';
 import { entreprise as e, navigation, telephone } from '../data/entreprise';
 import { afficherMentions, infos } from '../data/mentions';
 interface Props {title: string; description: string; contact?: boolean}
@@ -25,9 +26,11 @@ const current = (link:string) => url.pathname.replace(/\/$/,'') === link.replace
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={e.nom} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={new URL('/images/toiture.webp', Astro.site)} />
     <meta property="og:locale" content="fr_FR" />
+    {url.pathname === '/' && <DonneesSite/>}
   </head>
   <body>
     <a class="skip" href="#contenu">Aller au contenu</a>
@@ -61,7 +64,7 @@ const current = (link:string) => url.pathname.replace(/\/$/,'') === link.replace
             <a href={telephone(e.mobile)}>{e.mobile}</a><a href={telephone(e.fixe)}>{e.fixe}</a>
             <a href={'mailto:'+e.email}>{e.email}</a>
           </div>
-          <div><h2>Zone d’intervention</h2><p>{e.adresse}<br/>{e.secteur}<br/>{e.departement} (37)</p></div>
+          <div><h2>Zone d’intervention</h2><p>{e.adresse}<br/>{e.departement} (37)</p><a href="/#zone">Rayon de {e.rayonKm} km →</a></div>
         </div>
         {afficherMentions && <div class="foot-info">
           {infos.map(({slug,label}) => <a href={'/'+slug+'/'} aria-current={current('/'+slug+'/')}>{label}</a>)}

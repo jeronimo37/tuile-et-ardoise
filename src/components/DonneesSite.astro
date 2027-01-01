@@ -1,0 +1,51 @@
+---
+import { entreprise, telephone } from '../data/entreprise';
+
+const base = Astro.site!;
+const racine = base.href;
+const absolu = (chemin: string) => new URL(chemin, base).href;
+const id = absolu('#entreprise');
+const zones = [
+  {
+    '@type':'GeoCircle',
+    name: entreprise.secteur,
+    geoMidpoint: { '@type':'GeoCoordinates', ...entreprise.centre },
+    geoRadius: entreprise.rayonKm * 1000,
+  },
+  ...[entreprise.commune, ...entreprise.exemples].map(name => ({ '@type':'City', name })),
+];
+// L’adresse de l’éditeur ne désigne pas nécessairement un établissement recevant du public.
+const organisation = {
+  '@type': 'Organization',
+  '@id': id,
+  name: entreprise.nom,
+  url: racine,
+  logo: absolu('/images/logo.webp'),
+  telephone: telephone(entreprise.fixe).slice(4),
+  email: entreprise.email,
+  areaServed: zones,
+  description: ['Couverture en ardoise et en tuiles, charpente traditionnelle en Indre-et-Loire.', entreprise.ouverture].filter(Boolean).join(' '),
+};
+const site = {
+  '@type':'WebSite',
+  '@id':absolu('#site'),
+  name: entreprise.nom,
+  url: racine,
+  inLanguage:'fr-FR',
+  publisher: {'@id':id},
+};
+const services = [
+  { path: '/couverture/', nom: 'Couverture en ardoise et en tuiles' },
+  { path: '/charpente/', nom: 'Charpente traditionnelle en bois' },
+].map(({path,nom}) => ({
+  '@type':'Service',
+  '@id':absolu(path+'#service'),
+  name:nom,
+  serviceType:nom,
+  url:absolu(path),
+  provider:{'@id':id},
+  areaServed:zones,
+}));
+const json = JSON.stringify({'@context':'https://schema.org','@graph':[site,organisation,...services]}).replaceAll('<','\\u003c');
+---
+<script type="application/ld+json" is:inline set:html={json} />

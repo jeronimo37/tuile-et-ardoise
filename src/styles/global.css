@@ -69,12 +69,21 @@ nav a:hover:after,nav [aria-current]:after {transform:scaleX(1)}
 .hero-copy .label {margin-bottom:32px}
 .hero h1 {font-size:clamp(4.5rem,6.72vw,7.65rem);font-weight:450;line-height:.99;letter-spacing:-.041em}
 .hero em {font-weight:410;color:#efbc76}
+.hero .lead span {white-space:nowrap}
 .lead {font-size:clamp(1.09rem,1.36vw,1.38rem);line-height:1.55;max-width:26em;margin-top:18px;color:#f1f2f2}
 .actions,.hero-bottom,.controls,.count,.location,.row,.metier-title,.band .wrap,.copyright {display:flex;align-items:center}
 .actions {margin-top:33px;gap:34px}
 .hero-bottom {position:absolute;bottom:32px;left:0;right:0;justify-content:space-between;gap:15px}
 .location {gap:10px;color:#f4f3f0;font-weight:490;font-size:.91rem}
 .location svg {color:var(--gold)}
+.location span {border-bottom:1px solid #ffffff80}
+.location:hover {color:var(--gold)}
+.zone {display:grid;grid-template-columns:1fr 1.25fr;gap:7%;border-top:1px solid var(--border);padding-block:clamp(48px,5vw,88px)}
+.zone h2 {font-size:clamp(2rem,3.55vw,4rem)}
+.zone h2 span {display:block}
+.zone>div:last-child p {color:var(--muted);line-height:1.7;font-size:1.025rem}
+.zone p+p,.zone .link {margin-top:16px}
+@media(max-width:850px){.zone {grid-template-columns:1fr;gap:22px}}
 .controls {gap:11px}
 .controls button {border-color:#ffffff92}
 .controls button:hover {background:white;color:var(--ink);border-color:white}

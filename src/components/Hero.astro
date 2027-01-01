@@ -20,14 +20,14 @@ const slides = [
     <div class="hero-copy">
       <p class="label">Couverture & charpente traditionnelle</p>
       <h1>La tradition du<br/>travail <em>bien fait.</em></h1>
-      <p class="lead">L’ardoise, le bois et le savoir-faire artisanal au service de votre toiture en Indre-et-Loire.</p>
+      <p class="lead">Couvreur et charpentier à <span>Crissay-sur-Manse</span>, près de <span>L’Île-Bouchard.</span> {entreprise.ouverturePrevue && <span>{entreprise.ouverturePrevue}</span>}</p>
       <div class="actions">
         <a class="button" href="/contact/#devis">Demander un devis <Icon name="arrow"/></a>
         <a class="more" href="#savoir-faire">Nos savoir-faire <Icon name="down" size={18}/></a>
       </div>
     </div>
     <div class="hero-bottom">
-      <span class="location"><Icon name="pin" size={18}/>{entreprise.secteur} (37)</span>
+      <a class="location" href="#zone" aria-label={'Zone d’intervention, ' + entreprise.secteur}><Icon name="pin" size={18}/><span>Rayon de {entreprise.rayonKm} km</span></a>
       <div class="controls" role="group" aria-label="Photographies d’illustration" hidden>
         <span aria-live="polite" aria-atomic="true" class="sr-only"></span>
         <span class="count" aria-hidden="true"><b>01</b><span class="track"></span>03</span>

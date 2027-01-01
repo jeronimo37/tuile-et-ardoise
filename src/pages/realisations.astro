@@ -3,9 +3,10 @@ import MainLayout from '../layouts/MainLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Metiers from '../components/Metiers.astro';
 import { getCollection } from 'astro:content';
+import { pages } from '../data/referencement';
 const projects = (await getCollection('realisations')).sort((a,b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0));
 ---
-<MainLayout title="Réalisations | Tuile & Ardoise" description="Les chantiers de couverture et de charpente de Tuile & Ardoise en Indre-et-Loire.">
+<MainLayout title={pages.realisations.title} description={projects.length ? 'Découvrez nos chantiers de couverture et de charpente en Indre-et-Loire.' : pages.realisations.description}>
   <section class="texture"><div class="wrap">
     <p class="label">Sur le terrain</p><h1>Nos réalisations</h1>
   </div></section>

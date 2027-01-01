@@ -35,7 +35,8 @@ Le ZIP des sources ne contient ni historique Git, ni dépendances, ni configurat
 
 ## Modifier les informations
 
-- Coordonnées, secteur et annonce d’ouverture dans [src/data/entreprise.ts](src/data/entreprise.ts). Une fois l’entreprise ouverte, mettez `ouverture: ''`.
+- Coordonnées, secteur et annonce d’ouverture dans [src/data/entreprise.ts](src/data/entreprise.ts). Une fois l’entreprise ouverte, mettez `ouverturePrevue: ''` et actualisez les mentions de création dans les pages d’information.
+- Titres et descriptions des pages principales dans [src/data/referencement.ts](src/data/referencement.ts). Le comparatif local des propositions est accessible sur [la page de relecture](http://127.0.0.1:4321/apercu-seo/) pendant le développement. Il est exclu du site compilé.
 - Textes dans [src/pages](src/pages), grand bandeau dans [Hero.astro](src/components/Hero.astro), en-tête et pied de page dans [MainLayout.astro](src/layouts/MainLayout.astro).
 - Demande de devis dans [contact.astro](src/pages/contact.astro). Le visiteur vérifie son message puis l’envoie depuis sa messagerie ou le copie. Aucune inscription à Formspree et aucun stockage sur le serveur. Testez la réception dans la boîte de l’entreprise avant le lancement.
 - Logo original dans `public/images/Logo tuile et ardoise.png`. La version affichée est `public/images/logo.webp`. Les [visuels d’illustration](docs/visuels.md) sont indépendants des photos de chantier.

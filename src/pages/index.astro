@@ -5,15 +5,17 @@ import Icon from '../components/Icon.astro';
 import Metiers from '../components/Metiers.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
+import { pages } from '../data/referencement';
+import { entreprise as e } from '../data/entreprise';
 const projects = (await getCollection('realisations', p => p.data.featured)).slice(0,3);
 ---
-<MainLayout title="Tuile & Ardoise | Couverture et charpente en Indre-et-Loire" description="Couverture en ardoise naturelle et en tuiles, charpente traditionnelle, entretien et rénovation à L’Île-Bouchard et dans ses environs.">
+<MainLayout {...pages.accueil}>
   <Hero/>
   <section class="wrap section service-grid" id="savoir-faire">
     <div class="introduction">
       <p class="label">Nos savoir-faire</p>
       <h2>Une toiture pensée pour durer.</h2>
-      <p>En neuf comme en rénovation, nous adaptons la charpente et la couverture à votre maison, à la pente du toit et aux matériaux en place.</p>
+      <p>Pour une maison neuve ou une rénovation en Indre-et-Loire, le choix des tuiles ou de l’ardoise dépend de la pente du toit et de la charpente. Nous étudions les deux ensemble.</p>
       <a class="link" href="/realisations/">Nos réalisations <Icon name="arrow" size={18}/></a>
     </div>
     <Metiers/>
@@ -22,4 +24,15 @@ const projects = (await getCollection('realisations', p => p.data.featured)).sli
     <div class="row"><h2>Quelques réalisations</h2><a class="link" href="/realisations/">Tous les chantiers <Icon name="arrow"/></a></div>
     <div class="project-grid">{projects.map(project => <ProjectCard project={project} />)}</div>
   </section>}
+  <section class="wrap zone" id="zone" aria-labelledby="zone-titre">
+    <div>
+      <p class="label">Zone d’intervention</p>
+      <h2 id="zone-titre">{e.rayonKm} km autour de <span>{e.commune}</span></h2>
+    </div>
+    <div>
+      <p>Pour vos travaux de couverture et de charpente, notre secteur comprend notamment {e.communesCitees}.</p>
+      <p>Votre commune se trouve en limite de zone ? Indiquez-nous l’adresse du chantier pour que nous puissions confirmer le déplacement.</p>
+      <a class="link" href="/contact/">Nous contacter <Icon name="arrow" size={18}/></a>
+    </div>
+  </section>
 </MainLayout>

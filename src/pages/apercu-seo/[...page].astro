@@ -1,0 +1,101 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/newsreader/standard.css';
+import { pages } from '../../data/referencement';
+import { entreprise } from '../../data/entreprise';
+
+// Cette revue n’a aucune route dans la compilation publique.
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: {page:undefined} }] : [];
+}
+const avant = [
+  ['accueil', 'Accueil', 'Tuile & Ardoise | Couverture et charpente en Indre-et-Loire', 'Couverture en ardoise naturelle et en tuiles, charpente traditionnelle, entretien et rénovation à L’Île-Bouchard et dans ses environs.'],
+  ['couverture', 'Couverture', 'Couverture en Indre-et-Loire | Tuile & Ardoise', 'Pose et rénovation de couvertures en ardoise naturelle ou en tuiles, entretien et réparation autour de L’Île-Bouchard.'],
+  ['charpente', 'Charpente', 'Charpente en Indre-et-Loire | Tuile & Ardoise', 'Travaux de charpente traditionnelle, rénovation et adaptation de structures en bois autour de L’Île-Bouchard.'],
+  ['contact', 'Contact et devis', 'Contact et devis gratuit | Tuile & Ardoise', 'Contactez Tuile & Ardoise à Crissay-sur-Manse pour vos travaux de couverture et de charpente autour de L’Île-Bouchard.'],
+  ['realisations', 'Réalisations', 'Réalisations | Tuile & Ardoise', 'Les chantiers de couverture et de charpente de Tuile & Ardoise en Indre-et-Loire.'],
+] as const;
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Proposition de référencement | Tuile & Ardoise</title>
+</head>
+<body>
+  <header><div class="wrap">
+    <img alt="Tuile & Ardoise" src="/images/logo.webp" width="160" height="61"/>
+    <span>Version locale · Non publiée</span>
+  </div></header>
+  <main class="wrap">
+    <h1>Votre site dans les résultats de recherche</h1>
+    <p>Comparez les titres et descriptions du site public avec la proposition. Ces aperçus sont des simulations. Google peut adapter le texte selon la recherche.</p>
+    <div class="secteur">
+      <strong>Zone d’intervention proposée · {entreprise.secteur}</strong>
+      <p>Ce secteur comprend notamment {entreprise.communesCitees}.</p>
+      <a href="/#zone" target="_blank" rel="noopener">Voir la rubrique sur l’accueil ↗</a>
+    </div>
+    <nav aria-label="Aller à une page">{avant.map(([key,label]) => <a href={'#'+key}>{label}</a>)}</nav>
+    {avant.map(([key,label,title,description]) => {
+      const chemin = key === 'accueil' ? '/' : '/'+key+'/';
+      const url = new URL(chemin, Astro.site);
+      return <section id={key}>
+        <h2>{label}</h2>
+        <div class="comparison">
+          {[{title,description},pages[key]].map((item,i) => <article>
+            <h3>{i ? 'Proposition' : 'Site actuel'}</h3>
+            <div class="result">
+              <small>{entreprise.nom} · {url.hostname}{chemin}</small>
+              <a href={i ? chemin : url.href} target="_blank" rel="noopener">{item.title}</a>
+              <p>{item.description}</p>
+            </div>
+            <a class="open" href={i ? chemin : url.href} target="_blank" rel="noopener">{i ? 'Voir la page modifiée' : 'Voir la page en ligne'} ↗</a>
+          </article>)}
+        </div>
+      </section>
+    })}
+    <section>
+      <h2>Autres changements proposés</h2>
+      <ul>
+        <li>Conserver le slogan et afficher l’ouverture prévue en mars 2027 dès l’accueil.</li>
+        <li>Décrire les interventions et préciser les renseignements utiles pour préparer un devis de couverture ou de charpente.</li>
+        <li>Fournir aux moteurs de recherche le nom, le logo, les coordonnées, les métiers et les communes desservies. Aucun horaire ni point d’accueil du public n’est déclaré.</li>
+        <li>Indiquer le plan des huit pages dans le <a href="/robots.txt">fichier robots.txt</a>.</li>
+      </ul>
+      <p>La fiche d’établissement Google, Search Console et les redirections du domaine restent inchangées.</p>
+    </section>
+  </main>
+</body>
+</html>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0;background:#f8f6f1;color:#15232f;font:16px/1.55 'DM Sans Variable',sans-serif}
+  header {background:#111c26;color:#f1bb6b}
+  .wrap {width:min(90%,1170px);margin:auto}
+  header div,nav {display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header div {padding-block:15px;justify-content:space-between;font-size:.93rem;font-weight:650}
+  main {padding-block:clamp(35px,5vw,74px)}
+  h1,h2 {font:480 clamp(2.2rem,4.4vw,4.3rem)/1.07 'Newsreader Variable',serif;letter-spacing:-.03em;margin:0 0 16px}
+  h2 {font-size:clamp(1.9rem,3vw,2.5rem)}
+  p {margin:0;max-width:760px;color:#465363}
+  nav {padding-block:22px;gap:10px 24px}
+  nav a,li a,.secteur a {color:#824e10;text-underline-offset:4px}
+  .secteur {margin-top:22px;padding:14px 20px;background:#f4ebdc;border-left:3px solid #dca35a}
+  .secteur p {max-width:none;margin:4px 0}
+  section {padding-block:32px;border-top:1px solid #dcd7ce}
+  .comparison {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  article {padding:clamp(17px,2.3vw,30px);display:flex;flex-direction:column;background:white;border:1px solid #ddd9d2;border-radius:8px;overflow-wrap:anywhere}
+  article:last-child {border-top:4px solid #dca35a;padding-top:calc(clamp(17px,2.3vw,30px) - 3px)}
+  h3 {margin:0 0 20px;letter-spacing:.13em;color:#556370;text-transform:uppercase;font-size:.76rem}
+  article:last-child h3 {color:#824e10}
+  .result {flex:1;font:14px/1.5 Arial,sans-serif}
+  .result a {display:block;font:20px/1.28 Arial,sans-serif;color:#1a0dab;text-decoration:none;margin:6px 0}
+  .result a:hover {text-decoration:underline}
+  .open {color:#14202b;font-weight:660;font-size:.92rem;margin-top:24px;text-decoration:none;align-self:start;padding:9px 13px;border-radius:4px;background:#f3f2ef}
+  article:last-child .open {background:#e5ae5d}
+  .open:hover {background:#172531!important;color:white}
+  ul {padding-left:20px;max-width:820px} li {margin-bottom:10px}
+  @media(max-width:760px){.comparison{grid-template-columns:1fr}header img{width:125px;height:auto}header div{font-size:.82rem}}
+</style>

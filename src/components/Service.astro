@@ -2,18 +2,18 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
+import { pages } from '../data/referencement';
 interface Props {
   subject: 'couverture'|'charpente';
   title:string;
-  description:string;
   intro:string;
   heading:string;
   items: [string,string][];
 }
-const {subject,title,description,intro,heading,items} = Astro.props;
+const {subject,title,intro,heading,items} = Astro.props;
 const other = subject === 'couverture' ? ['charpente','La charpente'] : ['couverture','La couverture'];
 ---
-<MainLayout title={title+' en Indre-et-Loire | Tuile & Ardoise'} description={description}>
+<MainLayout {...pages[subject]}>
   <section class="service-hero">
     <Photo subject={subject} priority/>
     <div class="wrap">
