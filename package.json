@@ -3,12 +3,14 @@
   "type": "module",
   "version": "1.0.0",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "dev": "node ./node_modules/astro/bin/astro.mjs dev",
+    "build": "node ./node_modules/astro/bin/astro.mjs build",
+    "preview": "node ./node_modules/astro/bin/astro.mjs preview"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource-variable/newsreader": "^6.0.3",
     "astro": "^7.4.13"
   }
 }

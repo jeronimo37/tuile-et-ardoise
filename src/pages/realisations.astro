@@ -1,12 +1,22 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import { getCollection } from 'astro:content';
 import ProjectCard from '../components/ProjectCard.astro';
+import Metiers from '../components/Metiers.astro';
+import { getCollection } from 'astro:content';
 const projects = (await getCollection('realisations')).sort((a,b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0));
 ---
-<MainLayout title="Réalisations | tuile&ardoise" description="Découvrez des exemples de travaux de couverture et de charpente réalisés par tuile&ardoise.">
-  <section class="page-hero"><p class="eyebrow">Du concret, sur le terrain</p><h1>Réalisations</h1><p class="lead">Quelques exemples de travaux et de savoir-faire.</p></section>
-  <section class="section">
-    {projects.length ? <div class="project-grid">{projects.map((project) => <ProjectCard project={project} />)}</div> : <p>Les premières réalisations seront bientôt présentées ici.</p>}
+<MainLayout title="Réalisations | Tuile & Ardoise" description="Les chantiers de couverture et de charpente de Tuile & Ardoise en Indre-et-Loire.">
+  <section class="texture"><div class="wrap">
+    <p class="label">Sur le terrain</p><h1>Nos réalisations</h1>
+  </div></section>
+  <section class="wrap section">
+    {projects.length ? <div class="project-grid">{projects.map(project => <ProjectCard project={project} />)}</div> :
+      <div class="service-grid">
+        <div class="introduction"><p class="label">Nos métiers</p><h2>En attendant les premiers chantiers</h2>
+          <p>Nous publierons bientôt nos premières réalisations ici. En attendant, découvrez nos deux savoir-faire.</p>
+          <p class="small">Images d’illustration</p>
+        </div>
+        <Metiers/>
+      </div>}
   </section>
 </MainLayout>

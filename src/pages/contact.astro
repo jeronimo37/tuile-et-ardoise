@@ -1,7 +1,117 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+import Icon from '../components/Icon.astro';
+import { entreprise as e, telephone } from '../data/entreprise';
+import '../styles/contact.css';
+const travaux = [
+  'Couverture neuve', 'Charpente traditionnelle ou rénovation', 'Urgence fuite, bâchage ou recherche d’infiltration',
+  'Rénovation complète de toiture', 'Réparation de tuiles, faîtage ou solin', 'Zinguerie ou gouttières',
+  'Nettoyage ou démoussage', 'Pose ou remplacement de fenêtre de toit (Velux)', 'Autre demande'
+];
+const materiaux = ['Tuiles en terre cuite ou béton','Ardoise naturelle ou fibro','Zinc ou bac acier','Toit plat ou terrasse','Sans objet ou inconnu'];
+const delais = ['Pas de délai précis','Urgent (fuite active, sous 48 h)','Sous 1 mois','Sous 2 à 3 mois'];
 ---
-<MainLayout title="Contact et demande de devis | tuile&ardoise" description="Contactez tuile&ardoise pour vos projets de couverture ou de charpente autour de L’Île-Bouchard.">
-  <section class="page-hero"><p class="eyebrow">Parlons de votre projet</p><h1>Contact & devis</h1><p class="lead">Décrivez-nous vos travaux. Nous pourrons échanger sur vos besoins et les prochaines étapes.</p></section>
-  <section class="section prose"><h2>Nous contacter</h2><p>Entreprise basée à Crissay sur manse 37220.</p><p><strong>Téléphone fixe :</strong> 02 34 38 12 97</p><p><strong>Téléphone mobile :</strong> 06 02 35 95 10</p><p><strong>E-mail :</strong> contact@tuile-et-ardoise.fr</p><p class="note">Entreprise en cours de création, ouverture mars 2027.</p></section>
+<MainLayout title="Contact et devis gratuit | Tuile & Ardoise" description="Contactez Tuile & Ardoise à Crissay-sur-Manse pour vos travaux de couverture et de charpente autour de L’Île-Bouchard." contact>
+  <div class="wrap section contact-layout">
+    <section class="address">
+      <p class="label">Parlons de votre projet</p>
+      <h1>Contact & devis</h1>
+      <p>Pour une question ou une demande de devis, contactez-nous par téléphone ou par e-mail.</p>
+      <ul>
+        <li><Icon name="phone"/><div><span>Mobile</span><a href={telephone(e.mobile)}>{e.mobile}</a></div></li>
+        <li><Icon name="phone"/><div><span>Fixe</span><a href={telephone(e.fixe)}>{e.fixe}</a></div></li>
+        <li><Icon name="mail"/><div><span>E-mail</span><a href={'mailto:'+e.email}>{e.email}</a></div></li>
+        <li><Icon name="pin"/><div><span>{e.secteur}</span>{e.adresse}</div></li>
+      </ul>
+      {e.ouverture && <p class="opening">{e.ouverture}</p>}
+    </section>
+    <section id="devis" class="quote">
+      <h2>Demander un devis gratuit</h2>
+      <p>Préparez votre message ici, puis envoyez-le depuis votre messagerie. Les champs marqués d’un * sont obligatoires.</p>
+      <noscript>Activez JavaScript pour préparer la demande ou écrivez-nous directement à {e.email}.</noscript>
+      <form data-email={e.email} hidden autocomplete="on">
+        <label class="wide">Quels travaux envisagez-vous ? *
+          <select name="Travaux" required>
+            <option value="">Choisir une prestation</option>
+            {travaux.map(t=><option>{t}</option>)}
+          </select>
+        </label>
+        <label>Matériau actuel *
+          <select name="Matériau" required>
+            <option value="">Choisir le matériau</option>
+            {materiaux.map(t=><option>{t}</option>)}
+          </select>
+        </label>
+        <label>Surface approximative
+          <input name="Surface" placeholder="Ex. 120 m²" maxlength="35"/>
+        </label>
+        <label class="wide">Adresse du chantier *
+          <input name="Chantier" placeholder="Rue, code postal et commune" autocomplete="street-address" maxlength="200" required/>
+          <small>Cette adresse nous aide à situer la toiture et à estimer les accès.</small>
+        </label>
+        <label class="wide">Délai souhaité *
+          <select name="Délai" required>{delais.map(t=><option>{t}</option>)}</select>
+        </label>
+        <label>Nom et prénom *
+          <input name="Nom" autocomplete="name" maxlength="90" required/>
+        </label>
+        <label>Téléphone *
+          <input type="tel" name="Téléphone" autocomplete="tel" pattern="(?=(?:\D*\d){8,})[+0-9 .\(\)\-]{8,25}" title="Indiquez un numéro de téléphone avec son indicatif si nécessaire." required/>
+        </label>
+        <label class="wide">Adresse e-mail *
+          <input type="email" name="E-mail" autocomplete="email" maxlength="150" required/>
+        </label>
+        <label class="wide">Informations complémentaires
+          <textarea name="Précisions" rows="4" placeholder="Décrivez les travaux ou les problèmes constatés…" maxlength="1200"></textarea>
+        </label>
+        <button type="submit" class="button wide">Préparer ma demande <Icon name="arrow"/></button>
+      </form>
+      <div id="recap" hidden>
+        <h3 tabindex="-1">Votre demande est prête</h3>
+        <p>Il vous reste à l’envoyer à <strong>{e.email}</strong>. Vous pouvez joindre des photos dans votre messagerie.</p>
+        <textarea readonly rows="12" aria-label="Récapitulatif de la demande"></textarea>
+        <a class="button" id="compose">Ouvrir ma messagerie <Icon name="mail"/></a>
+        <div class="row"><button id="copy" class="link">Copier le texte <Icon name="copy" size={17}/></button><button id="edit" class="link">Modifier</button></div>
+        <p role="status"></p>
+        <p class="help">Si votre messagerie ne s’ouvre pas ou si le texte est incomplet, copiez-le dans un nouvel e-mail.</p>
+      </div>
+    </section>
+  </div>
 </MainLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.quote form')!;
+  const recap = document.querySelector<HTMLElement>('#recap')!;
+  const text = recap.querySelector('textarea')!;
+  const status = recap.querySelector('[role=status]')!;
+  const choice = form.querySelector('select')!;
+  const project = new URLSearchParams(location.search).get('projet');
+  if (project==='charpente') choice.selectedIndex = 2;
+  if (project==='couverture') choice.selectedIndex = 1;
+  form.hidden = false;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const lines = [...new FormData(form)].filter(([,v])=>String(v).trim()).map(([k,v])=>k+' : '+String(v).trim());
+    text.value = ['Bonjour,','', 'Je souhaite obtenir un devis pour les travaux suivants.', '', ...lines, '', 'Merci de me recontacter.'].join('\n');
+    const subject = 'Demande de devis — '+choice.value;
+    recap.querySelector('a')!.href = 'mailto:'+form.dataset.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text.value);
+    status.textContent = '';
+    form.hidden = true;
+    recap.hidden = false;
+    recap.querySelector('h3')!.focus({preventScroll:true});
+    document.getElementById('devis')!.scrollIntoView();
+  });
+  document.getElementById('copy')!.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(text.value);
+      status.textContent = 'Texte copié. Collez-le dans votre e-mail.';
+    } catch {
+      text.focus(); text.select();
+      status.textContent = 'Utilisez la commande Copier de votre appareil.';
+    }
+  };
+  document.getElementById('edit')!.onclick = () => {
+    form.hidden = false;
+    recap.hidden = true;
+    choice.focus();
+  };
+</script>

@@ -1,6 +1,15 @@
 ---
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/newsreader/standard.css';
+import '@fontsource-variable/newsreader/standard-italic.css';
 import '../styles/global.css';
-const { title, description } = Astro.props;
+import Icon from '../components/Icon.astro';
+import { entreprise as e, navigation, telephone } from '../data/entreprise';
+interface Props {title: string; description: string; contact?: boolean}
+const { title, description, contact = false } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const links = [...navigation, {href:'/contact/',label:'Contact & devis'}];
+const current = (link:string) => url.pathname.replace(/\/$/,'') === link.replace(/\/$/,'') ? 'page' : undefined;
 ---
 <!doctype html>
 <html lang="fr">
@@ -8,26 +17,75 @@ const { title, description } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#292b2d" />
+    <meta name="theme-color" content="#131e29" />
     <title>{title}</title>
+    <link rel="canonical" href={url} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/images/toiture.webp', Astro.site)} />
+    <meta property="og:locale" content="fr_FR" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand-logo" href="/" aria-label="Accueil tuile&ardoise"><img src="/images/Logo tuile et ardoise.png" alt="tuile&ardoise — Charpente et Couverture Traditionnel" /></a>
-      <nav aria-label="Navigation principale">
-        <a href="/couverture/">Couverture</a>
-        <a href="/charpente/">Charpente</a>
-        <a href="/realisations/">Réalisations</a>
-        <a href="/contact/">Contact</a>
-      </nav>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header>
+      <div class="wrap topbar">
+        <a class="logo" href="/" aria-label="Tuile & Ardoise, accueil"><img src="/images/logo.webp" alt="Tuile & Ardoise — Charpente et couverture traditionnelle" width="760" height="291" /></a>
+        <nav id="navigation" aria-label="Navigation principale">
+          {navigation.map(({href,label})=><a href={href} aria-current={current(href)}>{label}</a>)}
+        </nav>
+        <a class="button head-action" href="/contact/" aria-current={current('/contact/')}>Contact & devis <Icon name="upRight" size={18}/></a>
+        <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><Icon name="menu" size={25}/><Icon name="close" size={25}/></button>
+      </div>
     </header>
-    <main><slot /></main>
-    <footer class="site-footer">
-      <a class="brand brand-light" href="/">tuile<span>&</span>ardoise</a>
-      <p>Couverture en ardoise naturelle · Charpente traditionnelle</p>
-      <p>L’Île-Bouchard et environs · Indre-et-Loire</p>
-      <small>© {new Date().getFullYear()} tuile&ardoise</small>
+    <main id="contenu"><slot /></main>
+    {!contact && <section class="band">
+      <div class="wrap">
+        <div><p class="label">Un projet en tête ?</p><h2>Échangeons sur vos travaux.</h2></div>
+        <a class="button" href="/contact/#devis">Demander un devis <Icon name="arrow" /></a>
+      </div>
+    </section>}
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <a class="logo" href="/"><img src="/images/logo.webp" width="760" height="291" alt="Tuile & Ardoise, accueil" loading="lazy" /></a>
+            <p>Couverture en ardoise naturelle<br/>Charpente traditionnelle</p>
+          </div>
+          <div><h2>Navigation</h2>{links.map(({href,label})=><a href={href}>{label}</a>)}</div>
+          <div>
+            <h2>Nous contacter</h2>
+            <a href={telephone(e.mobile)}>{e.mobile}</a><a href={telephone(e.fixe)}>{e.fixe}</a>
+            <a href={'mailto:'+e.email}>{e.email}</a>
+          </div>
+          <div><h2>Zone d’intervention</h2><p>{e.adresse}<br/>{e.secteur}<br/>{e.departement} (37)</p></div>
+        </div>
+        <div class="copyright"><span>© {new Date().getFullYear()} {e.nom}</span>{e.ouverture && <span>{e.ouverture}</span>}</div>
+      </div>
     </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>('#menu')!;
+      const nav = document.querySelector<HTMLElement>('#navigation')!;
+      const toggle = (open:boolean) => {
+        menu.setAttribute('aria-expanded', String(open));
+        nav.classList.toggle('open', open);
+      };
+      menu.addEventListener('click', () => {
+        toggle(!nav.classList.contains('open'));
+        if (nav.classList.contains('open')) nav.querySelector('a')?.focus({preventScroll:true});
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && nav.classList.contains('open')) { toggle(false); menu.focus(); }
+      });
+      document.addEventListener('click', event => {
+        if (!menu.contains(event.target as Node)) toggle(false);
+      });
+      document.addEventListener('focusin', event => {
+        if (!event.composedPath().includes(menu) && !event.composedPath().includes(nav)) toggle(false);
+      });
+      matchMedia('(max-width: 860px)').addEventListener('change', () => toggle(false));
+    </script>
   </body>
 </html>

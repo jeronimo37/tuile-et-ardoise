@@ -1,0 +1,37 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+interface Props {
+  subject: 'couverture'|'charpente';
+  title:string;
+  description:string;
+  intro:string;
+  heading:string;
+  items: [string,string][];
+}
+const {subject,title,description,intro,heading,items} = Astro.props;
+const other = subject === 'couverture' ? ['charpente','La charpente'] : ['couverture','La couverture'];
+---
+<MainLayout title={title+' en Indre-et-Loire | Tuile & Ardoise'} description={description}>
+  <section class="service-hero">
+    <Photo subject={subject} priority/>
+    <div class="wrap">
+      <p class="label">Notre savoir-faire</p>
+      <h1>{title}</h1>
+      <p class="lead">{intro}</p>
+      <a class="button" href={'/contact/?projet='+subject+'#devis'}>Parler de votre projet <Icon name="arrow"/></a>
+    </div>
+  </section>
+  <section class="wrap section service-detail">
+    <div class="introduction">
+      <p class="label">Nos interventions</p>
+      <h2>{heading}</h2>
+      <p><slot/></p>
+      <a class="link" href={'/'+other[0]+'/'}>{other[1]} <Icon name="arrow" size={18}/></a>
+    </div>
+    <div>{items.map(([name, text],i) => <article>
+      <span>0{i+1}</span><div><h3>{name}</h3><p>{text}</p></div>
+    </article>)}</div>
+  </section>
+</MainLayout>

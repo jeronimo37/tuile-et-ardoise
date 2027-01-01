@@ -1,7 +1,14 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro';
+import Service from '../components/Service.astro';
 ---
-<MainLayout title="Charpente traditionnelle | tuile&ardoise" description="Travaux de charpente traditionnelle et rénovation autour de L’Île-Bouchard, en Indre-et-Loire.">
-  <section class="page-hero"><p class="eyebrow">Notre savoir-faire</p><h1>Charpente</h1><p class="lead">Le bois et la tradition au cœur de la structure de votre toiture.</p></section>
-  <section class="section prose"><h2>La structure avant tout</h2><p>Travaux de charpente traditionnelle, interventions de rénovation et adaptation de structures bois selon les besoins du bâtiment.</p><p>Les solutions sont étudiées chantier par chantier, avec une attention particulière portée à la qualité de mise en œuvre.</p><a class="button" href="/contact/">Parler de votre projet</a></section>
-</MainLayout>
+<Service subject="charpente" title="Charpente"
+  description="Travaux de charpente traditionnelle, rénovation et adaptation de structures en bois autour de L’Île-Bouchard."
+  intro="Le bois et la tradition au cœur de la structure de votre toiture."
+  heading="La structure avant tout"
+  items={[
+    ['Charpente traditionnelle', 'En construction neuve, la forme de la toiture et la couverture prévue déterminent la structure en bois.'],
+    ['Rénovation', 'Avant les travaux, nous étudions l’état des pièces de bois et de leurs assemblages pour définir les reprises nécessaires.'],
+    ['Adaptation de la structure', 'Une modification de toiture ou une nouvelle ouverture demande de tenir compte des appuis et de la charpente existante.'],
+  ]}>
+  Chaque bâtiment a ses propres contraintes. Nous examinons la structure en place et étudions avec vous les travaux à prévoir.
+</Service>

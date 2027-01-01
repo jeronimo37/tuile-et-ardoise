@@ -1,0 +1,14 @@
+---
+interface Props {
+  subject: 'charpente' | 'couverture' | 'toiture';
+  priority?: boolean;
+  alt?: string;
+  sizes?: string;
+}
+const {subject, priority = false, alt = '', sizes = '100vw'} = Astro.props;
+const base = '/images/' + subject;
+const roof = subject === 'toiture';
+---
+<img src={base+'.webp'} srcset={base+'-1000.webp 1000w, '+base+'.webp '+(roof?1961:1774)+'w'}
+  sizes={sizes} width={roof ? 1961 : 1774} height={roof ? 802 : 887} alt={alt}
+  loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} />

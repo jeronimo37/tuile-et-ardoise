@@ -1,0 +1,68 @@
+---
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { entreprise } from '../data/entreprise';
+const slides = [
+  ['toiture', 'Toiture en ardoise et lucarne en pierre de taille'],
+  ['charpente', 'Assemblage traditionnel d’une charpente en bois'],
+  ['couverture', 'Pose d’une ardoise naturelle à la main'],
+] as const;
+---
+<section class="hero" aria-label="Couverture et charpente">
+  <div class="slides">
+    {slides.map(([subject,alt],i) =>
+      <div class:list={['slide',{active:i===0}]} aria-hidden={i!==0}>
+        <Photo subject={subject} alt={alt} priority={i===0} sizes="(max-width: 700px) 1000px, 100vw"/>
+      </div>
+    )}
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="label">Couverture & charpente traditionnelle</p>
+      <h1>La tradition du<br/>travail <em>bien fait.</em></h1>
+      <p class="lead">L’ardoise, le bois et le savoir-faire artisanal au service de votre toiture en Indre-et-Loire.</p>
+      <div class="actions">
+        <a class="button" href="/contact/#devis">Demander un devis <Icon name="arrow"/></a>
+        <a class="more" href="#savoir-faire">Nos savoir-faire <Icon name="down" size={18}/></a>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <span class="location"><Icon name="pin" size={18}/>{entreprise.secteur} (37)</span>
+      <div class="controls" role="group" aria-label="Photographies d’illustration" hidden>
+        <span aria-live="polite" aria-atomic="true" class="sr-only"></span>
+        <span class="count" aria-hidden="true"><b>01</b><span class="track"></span>03</span>
+        <button class="circle" aria-label="Image précédente"><Icon name="arrow"/></button>
+        <button class="circle" aria-label="Image suivante"><Icon name="arrow"/></button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const controls = document.querySelector<HTMLElement>('.controls')!;
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const slides = [...hero.querySelectorAll<HTMLElement>('.slide')];
+  let index = 0;
+  function advance(delta:number) {
+    index = (index + delta + slides.length) % slides.length;
+    slides.forEach((item, i) => {
+      item.classList.toggle('active', i === index);
+      item.setAttribute('aria-hidden', String(i !== index));
+    });
+    controls.querySelector('b')!.textContent = String(index+1).padStart(2,'0');
+    controls.style.setProperty('--index', String(index));
+    controls.querySelector('.sr-only')!.textContent = (index+1)+' sur '+slides.length+' — '+slides[index].querySelector('img')!.alt;
+  }
+  controls.hidden = false;
+  const [prev,next] = controls.querySelectorAll('button');
+  prev.onclick = () => advance(-1);
+  next.onclick = () => advance(1);
+  let start: Touch | undefined;
+  hero.addEventListener('touchstart', event => {start = event.touches[0]}, {passive:true});
+  hero.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(55,Math.abs(dy)*1.5)) advance(dx < 0 ? 1 : -1);
+    start = undefined;
+  });
+</script>

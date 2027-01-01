@@ -1,8 +1,15 @@
 ---
+import { render, type CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'realisations'> }
 const { project } = Astro.props;
-const cover = project.data.cover;
+const { title, location, category, cover, gallery } = project.data;
+const { Content } = await render(project);
 ---
-<article class="project-card">
-  <img src={cover} alt={`Réalisation : ${project.data.title}`} loading="lazy" />
-  <div><p class="eyebrow">{project.data.category} · {project.data.location}</p><h3>{project.data.title}</h3></div>
+<article class="project">
+  <a href={cover} aria-label={'Agrandir la photo de '+title}><img src={cover} alt={title} loading="lazy"/></a>
+  <p class="label">{[category, location].filter(Boolean).join(' · ')}</p>
+  <h3>{title}</h3>
+  <Content/>
+  {gallery.length>0 && <div class="gallery">{gallery.map((image,i)=>
+    <a href={image}><img loading="lazy" src={image} alt={title+' — photo '+(i+2)}/></a>)}</div>}
 </article>

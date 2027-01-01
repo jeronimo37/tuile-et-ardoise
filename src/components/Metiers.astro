@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+const metiers = [
+  {id:'couverture', title:'Couverture', description:'Ardoise naturelle et tuiles, entretien et réparation de toiture.'},
+  {id:'charpente', title:'Charpente', description:'Charpente traditionnelle, rénovation et adaptation de structures en bois.'},
+] as const;
+---
+<div class="metiers">
+  {metiers.map(({id,title,description}) => (
+    <a class="metier" href={'/'+id+'/'}>
+      <div class="metier-photo"><Photo subject={id} sizes="(max-width: 650px) 100vw, (max-width: 980px) 46vw, 30vw"/></div>
+      <div class="metier-title"><h3>{title}</h3><span class="circle"><Icon name="upRight" /></span></div>
+      <p>{description}</p>
+    </a>
+  ))}
+</div>
